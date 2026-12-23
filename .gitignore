@@ -1,0 +1,5 @@
+homework.sqlite3
+homework.sqlite3-shm
+homework.sqlite3-wal
+__pycache__/
+*.py[cod]

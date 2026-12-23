@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Homework Hub</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <section class="auth-screen" id="authScreen">
+      <a class="brand auth-brand" href="#" aria-label="Homework Hub home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>homework<span class="brand-light">hub</span></span>
+      </a>
+      <div class="auth-card">
+        <p class="eyebrow">HOMEWORK, TOGETHER</p>
+        <h1 id="authTitle">Welcome back.</h1>
+        <p class="auth-copy" id="authCopy">Sign in to see your family’s homework and progress.</p>
+        <div class="auth-tabs" role="group" aria-label="Account action">
+          <button class="auth-tab active" id="loginModeButton" type="button" aria-pressed="true">Sign in</button>
+          <button class="auth-tab" id="registerModeButton" type="button" aria-pressed="false">Create account</button>
+        </div>
+        <form id="authForm">
+          <div id="nameField" hidden>
+            <label class="field-label" for="accountName">Your name</label>
+            <input id="accountName" name="display_name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Alex" required>
+          </div>
+          <label class="field-label" for="accountEmail">Email</label>
+          <input id="accountEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
+          <label class="field-label" for="accountPassword">Password</label>
+          <input id="accountPassword" name="password" type="password" minlength="10" autocomplete="current-password" required>
+          <div id="registrationFields" hidden>
+            <label class="field-label" for="accountRole">Account type</label>
+            <select id="accountRole" name="role">
+              <option value="parent">Parent</option>
+              <option value="student">Student</option>
+            </select>
+            <label class="field-label" id="familyCodeLabel" for="familyCode">Family invite code</label>
+            <input id="familyCode" name="family_code" type="text" maxlength="32" autocomplete="off" placeholder="Enter the code shared by a parent">
+            <p class="auth-hint" id="familyCodeHint"></p>
+          </div>
+          <p class="auth-message" id="authMessage" role="alert" hidden></p>
+          <button class="primary-button form-submit" id="authSubmit" type="submit">Sign in</button>
+        </form>
+      </div>
+      <p class="auth-footer">Your family’s homework is private to its accounts.</p>
+    </section>
+
+    <div class="app-shell" id="appShell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Homework Hub home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>homework<span class="brand-light">hub</span></span>
+        </a>
+        <div class="topbar-right">
+          <span class="student-label"><span class="status-dot"></span><span id="studentName">My homework</span></span>
+          <button class="text-button" id="inviteButton" type="button" hidden>New family code</button>
+          <div class="view-switch" role="group" aria-label="Choose a view">
+            <button class="view-button active" id="studentViewButton" type="button" aria-pressed="true">Student</button>
+            <button class="view-button" id="parentViewButton" type="button" aria-pressed="false">Parent view</button>
+          </div>
+          <button class="text-button" id="logoutButton" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <p class="app-message" id="appMessage" role="alert" hidden></p>
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="todayLabel"></p>
+            <h1 id="pageTitle">Let’s get it done.</h1>
+            <p class="welcome-copy" id="pageCopy">Keep your assignments in one place and take them one step at a time.</p>
+          </div>
+          <button class="primary-button" id="addHomeworkButton" type="button">
+            <span aria-hidden="true">＋</span> Add homework
+          </button>
+        </section>
+
+        <section class="summary-grid" aria-label="Homework summary">
+          <article class="summary-card">
+            <span class="summary-icon lavender" aria-hidden="true">▤</span>
+            <div><p class="summary-label">To do</p><p class="summary-value" id="todoCount">0</p></div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon peach" aria-hidden="true">◷</span>
+            <div><p class="summary-label">Due soon</p><p class="summary-value" id="dueCount">0</p></div>
+          </article>
+          <article class="summary-card">
+            <span class="summary-icon mint" aria-hidden="true">✓</span>
+            <div><p class="summary-label">Completed</p><p class="summary-value" id="doneCount">0</p></div>
+          </article>
+          <article class="summary-card progress-card">
+            <div class="progress-heading"><p class="summary-label">Weekly progress</p><strong id="progressPercent">0%</strong></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <p class="progress-caption" id="progressCaption">A fresh start — you’ve got this!</p>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <div class="homework-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">YOUR PLAN</p>
+                <h2 id="listHeading">Homework list</h2>
+              </div>
+              <label class="filter-wrap">
+                <span class="sr-only">Filter homework</span>
+                <select id="homeworkFilter">
+                  <option value="all">All homework</option>
+                  <option value="active">To do</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </label>
+            </div>
+            <div class="homework-list" id="homeworkList" aria-live="polite"></div>
+          </div>
+
+          <aside class="side-column">
+            <article class="focus-card">
+              <div class="focus-sparkle" aria-hidden="true">✦</div>
+              <p class="eyebrow">A LITTLE REMINDER</p>
+              <h2>Small steps add up.</h2>
+              <p>Pick one thing, give it your focus, and celebrate when it’s done.</p>
+              <div class="focus-footer"><span>You've got this</span><span aria-hidden="true">↗</span></div>
+            </article>
+            <article class="parent-note" id="parentNote">
+              <span class="note-icon" aria-hidden="true">♡</span>
+              <div><h3>Made for teamwork</h3><p>Switch to parent view to see progress and upcoming due dates together.</p></div>
+            </article>
+          </aside>
+        </section>
+      </main>
+      <footer>Homework Hub <span aria-hidden="true">·</span> A calmer way to keep track</footer>
+    </div>
+
+    <dialog id="homeworkDialog">
+      <form id="homeworkForm">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">NEW ASSIGNMENT</p><h2>Add homework</h2></div>
+          <button class="icon-button" id="closeDialogButton" type="button" aria-label="Close">×</button>
+        </div>
+        <label class="field-label" for="taskTitle">What do you need to do?</label>
+        <input id="taskTitle" name="title" type="text" maxlength="100" placeholder="e.g. Read chapter 4" required>
+        <div class="form-row">
+          <div>
+            <label class="field-label" for="taskSubject">Subject</label>
+            <select id="taskSubject" name="subject">
+              <option>Math</option><option>Science</option><option>Reading</option>
+              <option>Writing</option><option>History</option><option>Art</option><option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="taskDue">Due date</label>
+            <input id="taskDue" name="due" type="date" required>
+          </div>
+        </div>
+        <label class="field-label" for="taskNotes">Notes <span class="optional">(optional)</span></label>
+        <textarea id="taskNotes" name="notes" rows="3" maxlength="240" placeholder="Anything to remember?"></textarea>
+        <button class="primary-button form-submit" type="submit">Save homework</button>
+      </form>
+    </dialog>
+    <dialog id="inviteDialog">
+      <div class="invite-dialog-content">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">FAMILY INVITE CODE</p><h2>Bring your family in.</h2></div>
+          <button class="icon-button" id="closeInviteButton" type="button" aria-label="Close">×</button>
+        </div>
+        <p class="invite-dialog-copy">Share this code with family members so they can create an account and see homework progress. Generating a new code replaces the previous one.</p>
+        <code class="invite-code-display" id="familyInviteCode"></code>
+        <button class="secondary-button" id="copyFamilyCodeButton" type="button">Copy code</button>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
